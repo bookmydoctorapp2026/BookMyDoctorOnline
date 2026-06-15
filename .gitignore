@@ -1,0 +1,37 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+backend/venv/
+backend/staticfiles/
+
+# Local uploads and generated files
+backend/media/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/buildcheck.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker/local runtime
+*.log
+
+DEPLOY.md

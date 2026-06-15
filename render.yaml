@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: bookmydoctor
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: bookmydoctor.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://bookmydoctor.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://bookmydoctor.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bookmydoctor-db
+          property: connectionString
+      - key: DJANGO_CREATE_ADMIN
+        value: "true"
+      - key: DJANGO_SEED_DATA
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        value: Admin
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+
+databases:
+  - name: bookmydoctor-db
+    plan: free
+    databaseName: bookmydoctor
+    user: bookmydoctor
